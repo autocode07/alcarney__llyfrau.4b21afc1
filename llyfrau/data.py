@@ -111,9 +111,6 @@ class Source(Base, DbOps):
 
     def __eq__(self, other):
 
-        if not isinstance(other, Source):
-            return False
-
         return all(
             [
                 self.id == other.id,
