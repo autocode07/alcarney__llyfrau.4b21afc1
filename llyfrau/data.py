@@ -67,11 +67,10 @@ class DbOps:
             session.add(dbitem)
 
         elif isinstance(items[0], dict):
+            session.add_all(items)
+        else:
             dbitems = [cls(**args) for args in items]
             session.add_all(dbitems)
-
-        else:
-            session.add_all(items)
 
         if commit:
             db.commit()
