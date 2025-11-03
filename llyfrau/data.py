@@ -137,7 +137,7 @@ class Source(Base, DbOps):
             filters.append(cls.name.ilike(f"%{name}%"))
 
         if len(filters) > 0:
-            items = session.query(cls).filter(*filters)
+            pass
         else:
             items = session.query(cls)
 
