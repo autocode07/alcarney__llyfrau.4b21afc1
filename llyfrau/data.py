@@ -182,12 +182,11 @@ class Link(Base, DbOps):
         return f"{self.name} <{self.url}>"
 
     @property
+    @property
     def url_expanded(self):
         """The full url, including the link's prefix if set."""
-
         if self.source and self.source.prefix:
-            return f"{self.source.prefix}{self.url}"
-
+            return self.source.prefix + self.url
         return self.url
 
     @classmethod
